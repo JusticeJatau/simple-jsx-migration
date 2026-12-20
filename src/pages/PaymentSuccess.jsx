@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
+import { CheckCircle2, Clock, Loader2 } from "lucide-react";
+
 import { supabase } from "../integrations/supabase/client";
 import { useCart } from "@/lib/cart.jsx";
+import { Button } from "@/components/ui/button";
+import { formatNaira, statusLabel } from "@/lib/format";
 
 function PaymentSuccess() {
   const [searchParams] = useSearchParams();
@@ -45,25 +49,26 @@ function PaymentSuccess() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <p>Confirming your payment...</p>
+      <div className="flex min-h-screen items-center justify-center bg-background px-4 text-foreground">
+        <div className="flex items-center gap-2 text-sm text-muted-foreground">
+          <Loader2 className="h-4 w-4 animate-spin" />
+          <span>Confirming your payment...</span>
+        </div>
       </div>
     );
   }
 
   if (!reference) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold">Invalid payment</h1>
-          <p className="mt-2">No payment reference was provided.</p>
-
-          <Link
-            to="/"
-            className="inline-block mt-6 px-5 py-3 rounded-lg bg-black text-white"
-          >
-            Back to restaurant
-          </Link>
+      <div className="flex min-h-screen items-center justify-center bg-background px-4 text-foreground">
+        <div className="max-w-sm text-center">
+          <h1 className="font-display text-2xl">Invalid payment</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            No payment reference was provided.
+          </p>
+          <Button asChild className="mt-6 rounded-md">
+            <Link to="/menu">Back to menu</Link>
+          </Button>
         </div>
       </div>
     );
@@ -71,23 +76,22 @@ function PaymentSuccess() {
 
   if (!order) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold">
+      <div className="flex min-h-screen items-center justify-center bg-background px-4 text-foreground">
+        <div className="max-w-sm text-center">
+          <Clock className="mx-auto h-8 w-8 text-primary" />
+          <h1 className="mt-4 font-display text-2xl">
             Payment confirmation in progress
           </h1>
-
-          <p className="mt-2">
+          <p className="mt-2 text-sm text-muted-foreground">
             We're checking your payment. Please wait a moment.
           </p>
-
-          <button
+          <Button
             onClick={findOrder}
             disabled={checking}
-            className="mt-6 px-5 py-3 rounded-lg bg-black text-white"
+            className="mt-6 rounded-md"
           >
             {checking ? "Checking..." : "Check payment status"}
-          </button>
+          </Button>
         </div>
       </div>
     );
@@ -96,74 +100,71 @@ function PaymentSuccess() {
   const paid = order.payment_status === "paid";
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4">
+    <div className="flex min-h-screen items-center justify-center bg-background px-4 text-foreground">
       <div className="w-full max-w-md text-center">
+        {paid ? (
+          <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-600 dark:text-emerald-400" />
+        ) : (
+          <Clock className="mx-auto h-10 w-10 text-primary" />
+        )}
 
-        <div className="text-5xl mb-4">
-          {paid ? "✓" : "⏳"}
-        </div>
-
-        <h1 className="text-3xl font-bold">
-          {paid ? "Payment Successful" : "Payment Processing"}
+        <h1 className="mt-4 font-display text-3xl">
+          {paid ? "Payment successful" : "Payment processing"}
         </h1>
 
-        <p className="mt-2 text-gray-600">
+        <p className="mt-2 text-sm text-muted-foreground">
           {paid
             ? "Your order has been confirmed."
             : "We're still confirming your payment."}
         </p>
 
-        <div className="mt-8 rounded-xl border p-6 text-left">
-
-          <div className="flex justify-between mb-4">
-            <span>Order</span>
-            <strong>{order.order_number}</strong>
+        <div className="mt-8 space-y-3 rounded-lg border border-border bg-card p-6 text-left text-sm">
+          <div className="flex justify-between gap-4">
+            <span className="text-muted-foreground">Order</span>
+            <strong className="font-medium tabular-nums">{order.order_number}</strong>
           </div>
 
-          <div className="flex justify-between mb-4">
-            <span>Amount</span>
-            <strong>
-              ₦{Number(order.total_ngn).toLocaleString()}
+          <div className="flex justify-between gap-4">
+            <span className="text-muted-foreground">Amount</span>
+            <strong className="font-medium tabular-nums">
+              {formatNaira(Number(order.total_ngn))}
             </strong>
           </div>
 
-          <div className="flex justify-between mb-4">
-            <span>Delivery</span>
-            <span>
-              {order.delivery_location_name ||
-                order.custom_location ||
-                "Delivery"}
+          <div className="flex justify-between gap-4">
+            <span className="text-muted-foreground">Delivery</span>
+            <span className="text-right">
+              {order.delivery_location_name || order.custom_location || "Delivery"}
             </span>
           </div>
 
-          <div className="flex justify-between">
-            <span>Status</span>
-            <strong>
-              {order.status.toUpperCase()}
-            </strong>
+          <div className="flex justify-between gap-4">
+            <span className="text-muted-foreground">Status</span>
+            <strong className="font-medium">{statusLabel(order.status)}</strong>
           </div>
-
         </div>
 
-        {!paid && (
-          <button
-            onClick={findOrder}
-            disabled={checking}
-            className="mt-6 w-full px-5 py-3 rounded-lg bg-black text-white"
-          >
-            {checking ? "Checking..." : "Check again"}
-          </button>
-        )}
+        <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:justify-center">
+          {!paid && (
+            <Button
+              onClick={findOrder}
+              disabled={checking}
+              className="rounded-md"
+            >
+              {checking ? "Checking..." : "Check again"}
+            </Button>
+          )}
 
-        {paid && (
-          <Link
-            to="/"
-            className="inline-block mt-6 px-6 py-3 rounded-lg bg-black text-white"
-          >
-            Back to restaurant
-          </Link>
-        )}
+          {paid && order.id && (
+            <Button asChild className="rounded-md">
+              <Link to={`/order/${order.id}`}>Track order</Link>
+            </Button>
+          )}
 
+          <Button asChild variant={paid ? "outline" : "ghost"} className="rounded-md">
+            <Link to="/">Back to Tradish</Link>
+          </Button>
+        </div>
       </div>
     </div>
   );

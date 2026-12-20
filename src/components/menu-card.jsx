@@ -1,36 +1,92 @@
+import { Link } from "react-router-dom";
 import { Plus } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { useCart } from "@/lib/cart.jsx";
-import { formatNaira } from "@/lib/format";
 import { toast } from "sonner";
 
-export function MenuCard({ item }) {
+import { Button } from "@/components/ui/button";
+import { FoodImage } from "@/components/food-image";
+import { useCart } from "@/lib/cart.jsx";
+import { formatNaira } from "@/lib/format";
+import { getFoodSlug } from "@/lib/menu";
+
+export function MenuCard({ item, categoryName }) {
   const { add } = useCart();
+  const slug = getFoodSlug(item);
+  const available = item.available !== false;
+
   const onAdd = () => {
-    add({ id: item.id, name: item.name, price: item.price_ngn, image_url: item.image_url });
-    toast.success(`${item.name} added to cart`);
+    if (!available) return;
+    add({
+      id: item.id,
+      name: item.name,
+      price: item.price_ngn,
+      image_url: item.image_url,
+    });
+    toast.success(`${item.name} added to your order`);
   };
+
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-all hover:-translate-y-1 hover:shadow-xl">
-      <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-        {item.image_url ? (
-          <img src={item.image_url} alt={item.name} loading="lazy" width={1024} height={768} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-        ) : (
-          <div className="grid h-full place-items-center text-muted-foreground">No image</div>
-        )}
-        {!item.available && (
-          <div className="absolute inset-0 grid place-items-center bg-background/70 backdrop-blur-sm">
-            <span className="rounded-full bg-primary px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-primary-foreground">Sold out</span>
-          </div>
-        )}
-      </div>
+    <article className="group flex h-full flex-col overflow-hidden rounded-lg bg-card shadow-sm transition-shadow duration-200 hover:shadow-md">
+      <Link
+        to={`/food/${slug}`}
+        className="relative block aspect-[4/3] overflow-hidden bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+      >
+        <FoodImage
+          src={item.image_url}
+          alt={item.name}
+          className={
+            available
+              ? "transition-transform duration-300 group-hover:scale-[1.03]"
+              : "opacity-60 grayscale-[30%]"
+          }
+        />
+      </Link>
+
       <div className="flex flex-1 flex-col p-5">
-        <h3 className="font-display text-lg font-semibold leading-tight">{item.name}</h3>
-        <p className="mt-2 line-clamp-3 flex-1 text-sm text-muted-foreground">{item.description}</p>
-        <div className="mt-4 flex items-center justify-between">
-          <span className="font-display text-lg font-semibold text-primary">{formatNaira(item.price_ngn)}</span>
-          <Button size="sm" disabled={!item.available} onClick={onAdd} className="gap-1.5 rounded-full bg-accent text-accent-foreground hover:bg-accent/90">
-            <Plus className="h-4 w-4" /> Add
+        <div className="flex items-baseline justify-between gap-3">
+          {categoryName ? (
+            <span className="text-xs text-muted-foreground">{categoryName}</span>
+          ) : (
+            <span />
+          )}
+          {!available && (
+            <span className="text-xs font-medium text-muted-foreground">Sold out</span>
+          )}
+        </div>
+
+        <h3 className="mt-1 font-sans text-base font-semibold leading-snug text-foreground">
+          <Link
+            to={`/food/${slug}`}
+            className="transition-colors hover:text-primary focus-visible:outline-none focus-visible:underline"
+          >
+            {item.name}
+          </Link>
+        </h3>
+
+        {item.description && (
+          <p className="mt-1.5 line-clamp-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+            {item.description}
+          </p>
+        )}
+
+        <div className="mt-5 flex items-center justify-between gap-3 pt-1">
+          <span className="text-[15px] font-semibold tabular-nums text-foreground">
+            {formatNaira(item.price_ngn)}
+          </span>
+          <Button
+            size="sm"
+            variant={available ? "default" : "secondary"}
+            disabled={!available}
+            onClick={onAdd}
+            className="h-9 shrink-0 gap-1.5 rounded-md px-3.5 text-xs font-medium whitespace-nowrap"
+          >
+            {available ? (
+              <>
+                <Plus className="h-3.5 w-3.5" />
+                Add
+              </>
+            ) : (
+              "Unavailable"
+            )}
           </Button>
         </div>
       </div>

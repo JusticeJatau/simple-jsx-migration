@@ -29,26 +29,26 @@ export default function Order() {
         {isLoading ? (
           <p className="py-20 text-center text-muted-foreground">Loading order…</p>
         ) : error || !data?.order ? (
-          <div className="rounded-2xl border border-border bg-card p-10 text-center">
+          <div className="rounded-lg border border-border bg-card p-10 text-center">
             <p className="text-muted-foreground">We couldn't find that order.</p>
-            <Button asChild className="mt-4 rounded-full"><Link to="/">Back to menu</Link></Button>
+            <Button asChild className="mt-4 rounded-md"><Link to="/menu">Back to menu</Link></Button>
           </div>
         ) : (
           <>
-            <div className="mb-8 flex items-start gap-4 rounded-2xl border border-border bg-card p-6">
-              <span className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-emerald-100 text-emerald-700">
-                <CheckCircle2 className="h-6 w-6" />
+            <div className="mb-8 flex items-start gap-4 rounded-lg border border-border bg-card p-6">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                <CheckCircle2 className="h-5 w-5" />
               </span>
               <div className="min-w-0 flex-1">
-                <p className="text-xs uppercase tracking-wider text-muted-foreground">Order</p>
-                <h1 className="font-display text-2xl font-semibold text-primary">{data.order.order_number}</h1>
+                <p className="text-xs text-muted-foreground">Order</p>
+                <h1 className="font-display text-2xl text-foreground">{data.order.order_number}</h1>
                 <p className="mt-1 text-sm text-muted-foreground">Thanks {data.order.customer_name.split(" ")[0]}! We've received your order.</p>
               </div>
               <OrderStatusBadge status={data.order.status} />
             </div>
 
-            <section className="rounded-2xl border border-border bg-card p-6">
-              <h2 className="font-display text-lg font-semibold">Delivery</h2>
+            <section className="rounded-lg border border-border bg-card p-6">
+              <h2 className="font-display text-lg">Delivery</h2>
               <dl className="mt-4 space-y-3 text-sm">
                 <div className="flex gap-3"><User className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" /><span>{data.order.customer_name}</span></div>
                 <div className="flex gap-3"><Phone className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" /><span>{data.order.customer_phone}</span></div>
@@ -64,24 +64,24 @@ export default function Order() {
                     {data.order.landmark && <span className="block text-muted-foreground">Landmark: {data.order.landmark}</span>}
                   </span>
                 </div>
-                {data.order.notes && (<div className="rounded-lg bg-muted p-3 text-muted-foreground">Note: {data.order.notes}</div>)}
+                {data.order.notes && (<div className="rounded-md bg-muted p-3 text-muted-foreground">Note: {data.order.notes}</div>)}
               </dl>
             </section>
 
-            <section className="mt-6 rounded-2xl border border-border bg-card p-6">
-              <h2 className="font-display text-lg font-semibold">Items</h2>
+            <section className="mt-6 rounded-lg border border-border bg-card p-6">
+              <h2 className="font-display text-lg">Items</h2>
               <ul className="mt-4 divide-y divide-border">
                 {data.items.map((i) => (
                   <li key={i.id} className="flex justify-between py-3 text-sm">
                     <span>{i.quantity} × {i.name}</span>
-                    <span className="font-medium">{formatNaira(i.price_ngn * i.quantity)}</span>
+                    <span className="font-medium tabular-nums">{formatNaira(i.price_ngn * i.quantity)}</span>
                   </li>
                 ))}
               </ul>
               <div className="mt-4 space-y-2 border-t border-border pt-4 text-sm">
-                <div className="flex justify-between text-muted-foreground"><span>Subtotal</span><span>{formatNaira(data.order.subtotal_ngn)}</span></div>
-                <div className="flex justify-between text-muted-foreground"><span>Delivery</span><span>{formatNaira(data.order.delivery_fee_ngn)}</span></div>
-                <div className="flex justify-between border-t border-border pt-3 font-display text-lg font-semibold text-primary"><span>Total</span><span>{formatNaira(data.order.total_ngn)}</span></div>
+                <div className="flex justify-between text-muted-foreground"><span>Subtotal</span><span className="tabular-nums">{formatNaira(data.order.subtotal_ngn)}</span></div>
+                <div className="flex justify-between text-muted-foreground"><span>Delivery</span><span className="tabular-nums">{formatNaira(data.order.delivery_fee_ngn)}</span></div>
+                <div className="flex justify-between border-t border-border pt-3 text-base font-semibold text-foreground"><span>Total</span><span className="tabular-nums">{formatNaira(data.order.total_ngn)}</span></div>
               </div>
             </section>
 

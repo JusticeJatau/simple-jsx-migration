@@ -1,10 +1,12 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 import { CartProvider } from "@/lib/cart.jsx";
 import { Toaster } from "@/components/ui/sonner";
 
 import Index from "@/pages/Index.jsx";
+import Menu from "@/pages/Menu.jsx";
+import FoodDetail from "@/pages/FoodDetail.jsx";
 import Auth from "@/pages/Auth.jsx";
 import Checkout from "@/pages/Checkout.jsx";
 import Order from "@/pages/Order.jsx";
@@ -22,9 +24,10 @@ export default function App() {
         <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
+            <Route path="/menu" element={<Menu />} />
+            <Route path="/food/:slug" element={<FoodDetail />} />
             <Route path="/auth" element={<Auth />} />
             <Route path="/checkout" element={<Checkout />} />
-            
             <Route path="/order/:id" element={<Order />} />
             <Route
               path="/admin"
@@ -34,10 +37,7 @@ export default function App() {
                 </ProtectedRoute>
               }
             />
-            <Route
-              path="/payment-success"
-              element={<PaymentSuccess />}
-            />
+            <Route path="/payment-success" element={<PaymentSuccess />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

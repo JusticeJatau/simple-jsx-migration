@@ -20,11 +20,12 @@ export function CartProvider({ children }) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
   }, [items, hydrated]);
 
-  const add = useCallback((item) => {
+  const add = useCallback((item, qty = 1) => {
+    const amount = Math.max(1, Number(qty) || 1);
     setItems((prev) => {
       const existing = prev.find((p) => p.id === item.id);
-      if (existing) return prev.map((p) => (p.id === item.id ? { ...p, quantity: p.quantity + 1 } : p));
-      return [...prev, { ...item, quantity: 1 }];
+      if (existing) return prev.map((p) => (p.id === item.id ? { ...p, quantity: p.quantity + amount } : p));
+      return [...prev, { ...item, quantity: amount }];
     });
   }, []);
   const increment = useCallback((id) => {

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Loader2, UtensilsCrossed } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
 import { supabase } from "@/integrations/supabase/client";
@@ -45,14 +45,12 @@ export default function Auth() {
   return (
     <div className="grid min-h-screen place-items-center bg-background px-4">
       <div className="w-full max-w-md">
-        <Link to="/" className="mb-6 flex items-center justify-center gap-2">
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-primary text-primary-foreground">
-            <UtensilsCrossed className="h-4 w-4" />
-          </span>
-          <span className="font-display text-xl font-semibold">Tradish</span>
+        <Link to="/" className="mb-6 flex items-center justify-center gap-2.5">
+          <img src="/logo.png" alt="" className="h-9 w-9 rounded-md object-cover" />
+          <span className="font-display text-2xl text-foreground">Tradish</span>
         </Link>
-        <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-          <h1 className="font-display text-2xl font-semibold text-primary">Staff portal</h1>
+        <div className="rounded-lg border border-border bg-card p-6 shadow-sm">
+          <h1 className="font-display text-2xl text-foreground">Staff portal</h1>
           <p className="mt-1 text-sm text-muted-foreground">Sign in to manage the menu and orders.</p>
           <Tabs value={tab} onValueChange={setTab} className="mt-6">
             <TabsList className="grid w-full grid-cols-2">
@@ -71,7 +69,7 @@ export default function Auth() {
               <Label htmlFor="password">Password</Label>
               <Input id="password" type="password" required autoComplete={tab === "signin" ? "current-password" : "new-password"} minLength={6} value={password} onChange={(e) => setPassword(e.target.value)} />
             </div>
-            <Button type="submit" disabled={busy} className="w-full rounded-full bg-primary text-primary-foreground hover:bg-primary/90">
+            <Button type="submit" disabled={busy} className="h-10 w-full rounded-md bg-primary text-primary-foreground hover:bg-primary/90">
               {busy ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
               {tab === "signin" ? "Sign in" : "Create account"}
             </Button>
