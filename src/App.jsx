@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { MotionConfig } from "framer-motion";
 
 import { CartProvider } from "@/lib/cart.jsx";
 import { Toaster } from "@/components/ui/sonner";
@@ -19,9 +20,10 @@ const queryClient = new QueryClient();
 
 export default function App() {
   return (
-    <QueryClientProvider client={queryClient}>
-      <CartProvider>
-        <BrowserRouter>
+    <MotionConfig reducedMotion="user">
+      <QueryClientProvider client={queryClient}>
+        <CartProvider>
+          <BrowserRouter>
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/menu" element={<Menu />} />
@@ -40,9 +42,10 @@ export default function App() {
             <Route path="/payment-success" element={<PaymentSuccess />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
-        </BrowserRouter>
-        <Toaster position="top-center" richColors />
-      </CartProvider>
-    </QueryClientProvider>
+          </BrowserRouter>
+          <Toaster position="top-center" richColors />
+        </CartProvider>
+      </QueryClientProvider>
+    </MotionConfig>
   );
 }

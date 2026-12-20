@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import { useEffect, useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
@@ -5,11 +6,11 @@ import { ArrowRight } from "lucide-react";
 import heroImg from "@/assets/hero-feast.jpg";
 import chefImg from "@/assets/chef.jpg";
 
-import { Button } from "@/components/ui/button";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { MenuCard } from "@/components/menu-card";
 import { FoodImage } from "@/components/food-image";
+import { FoodCardSkeleton } from "@/components/skeletons";
 import { useMenuData } from "@/lib/menu";
 
 const steps = [
@@ -21,7 +22,7 @@ const steps = [
   {
     number: "02",
     title: "Choose your food",
-    description: "Add the dishes and drinks you want to your cart and adjust quantities.",
+    description: "Add dishes and drinks to your order and adjust quantities anytime.",
   },
   {
     number: "03",
@@ -72,46 +73,58 @@ export default function Index() {
 
       <main>
         {/* Hero */}
-        <section className="mx-auto max-w-6xl px-5 pb-16 pt-12 sm:px-8 sm:pb-24 sm:pt-16">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-6">
+        <section className="mx-auto max-w-6xl px-5 pb-16 pt-10 sm:px-8 sm:pb-24 sm:pt-14">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-6"
+            >
               <p className="text-sm font-medium text-primary">Tradish Restaurant</p>
-              <h1 className="mt-3 font-display text-4xl leading-[1.08] text-foreground sm:text-5xl lg:text-[3.5rem]">
+              <h1 className="mt-3 font-display text-4xl leading-[1.06] text-foreground sm:text-5xl lg:text-[3.65rem]">
                 Good food. No long stories.
               </h1>
-              <p className="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground sm:text-lg">
+              <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground sm:text-[17px]">
                 Hungry? Find something you love, place your order, and let Tradish handle the rest.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-5">
-                <Button asChild size="lg" className="h-11 rounded-md px-6 text-sm font-medium">
-                  <Link to="/menu">
-                    Explore our menu
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Link>
-                </Button>
+                <Link
+                  to="/menu"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground shadow-sm transition-all duration-150 hover:bg-primary/90 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                >
+                  Explore our menu
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
                 <a
                   href="#how-it-works"
-                  className="text-sm font-medium text-foreground underline underline-offset-4 transition-colors hover:text-primary"
+                  className="text-sm font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
                 >
                   How ordering works
                 </a>
               </div>
-            </div>
+            </motion.div>
 
-            <div className="lg:col-span-6">
-              <div className="aspect-[4/3] overflow-hidden rounded-lg bg-muted">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.985 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-6"
+            >
+              <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted shadow-media">
                 <FoodImage
                   src={heroImg}
                   alt="Nigerian jollof rice, grilled suya skewers, fried plantain, and puff-puff prepared at Tradish"
                   loading="eager"
+                  fetchPriority="high"
                 />
               </div>
-            </div>
+            </motion.div>
           </div>
         </section>
 
         {/* Popular picks */}
-        <section className="border-t border-border/80 bg-card/50 py-16 sm:py-20">
+        <section className="py-16 sm:py-22">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
@@ -124,43 +137,45 @@ export default function Index() {
               </div>
               <Link
                 to="/menu"
-                className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-primary transition-colors hover:text-primary/80"
+                className="group inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-primary transition-colors hover:text-primary/80"
               >
                 See the full menu
-                <ArrowRight className="h-4 w-4" />
+                <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
               </Link>
             </div>
 
             {isLoading ? (
-              <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {Array.from({ length: 3 }).map((_, i) => (
-                  <div key={i} className="overflow-hidden rounded-lg bg-card shadow-sm">
-                    <div className="aspect-[4/3] animate-pulse bg-muted" />
-                    <div className="space-y-3 p-5">
-                      <div className="h-4 w-2/3 animate-pulse rounded bg-muted" />
-                      <div className="h-3 w-full animate-pulse rounded bg-muted" />
-                      <div className="h-8 w-full animate-pulse rounded bg-muted" />
-                    </div>
-                  </div>
+              <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+                {Array.from({ length: 6 }).map((_, i) => (
+                  <FoodCardSkeleton key={i} />
                 ))}
               </div>
             ) : isError ? (
-              <div className="mt-10 rounded-lg border border-border bg-card p-8 text-center">
+              <div className="mt-10 rounded-2xl bg-card p-10 text-center shadow-card">
                 <p className="text-sm text-muted-foreground">
                   We could not load the menu right now.
                 </p>
-                <Button variant="outline" size="sm" className="mt-4 rounded-md" onClick={() => refetch()}>
+                <button
+                  type="button"
+                  onClick={() => refetch()}
+                  className="mt-4 inline-flex h-9 items-center justify-center rounded-full bg-secondary px-5 text-xs font-medium text-secondary-foreground transition-colors hover:bg-muted active:scale-95"
+                >
                   Try again
-                </Button>
+                </button>
               </div>
             ) : popularPicks.length === 0 ? (
-              <div className="mt-10 rounded-lg border border-border bg-card p-8 text-center">
+              <div className="mt-10 rounded-2xl bg-card p-10 text-center shadow-card">
                 <p className="text-sm text-muted-foreground">
                   Our menu is currently being updated. Check back shortly.
                 </p>
               </div>
             ) : (
-              <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7"
+              >
                 {popularPicks.map((item) => (
                   <MenuCard
                     key={item.id}
@@ -168,7 +183,7 @@ export default function Index() {
                     categoryName={categoriesById.get(item.category_id)}
                   />
                 ))}
-              </div>
+              </motion.div>
             )}
           </div>
         </section>
@@ -176,9 +191,9 @@ export default function Index() {
         {/* About Tradish */}
         <section id="about" className="py-16 sm:py-24">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
               <div className="lg:col-span-5">
-                <div className="aspect-[4/5] overflow-hidden rounded-lg bg-muted">
+                <div className="aspect-[4/5] overflow-hidden rounded-2xl bg-muted shadow-media">
                   <FoodImage
                     src={chefImg}
                     alt="Cooking freshly prepared rice in the Tradish kitchen"
@@ -202,10 +217,13 @@ export default function Index() {
                     without middlemen or clutter.
                   </p>
                 </div>
-                <div className="mt-7">
-                  <Button asChild variant="outline" className="h-10 rounded-md px-5 text-sm font-medium">
-                    <Link to="/menu">Browse dishes</Link>
-                  </Button>
+                <div className="mt-8">
+                  <Link
+                    to="/menu"
+                    className="inline-flex h-11 items-center justify-center rounded-full bg-secondary px-6 text-sm font-medium text-secondary-foreground transition-all duration-150 hover:bg-muted active:scale-[0.97]"
+                  >
+                    Browse dishes
+                  </Link>
                 </div>
               </div>
             </div>
@@ -213,7 +231,7 @@ export default function Index() {
         </section>
 
         {/* How ordering works */}
-        <section id="how-it-works" className="border-t border-border/80 py-16 sm:py-20">
+        <section id="how-it-works" className="py-16 sm:py-20">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <div className="max-w-xl">
               <h2 className="font-display text-3xl text-foreground sm:text-4xl">
@@ -226,11 +244,11 @@ export default function Index() {
 
             <ol className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
               {steps.map((step) => (
-                <li key={step.number} className="border-t border-border pt-5">
+                <li key={step.number} className="border-t border-border/80 pt-5">
                   <span className="text-xs font-semibold tabular-nums text-primary">
                     {step.number}
                   </span>
-                  <h3 className="mt-2 font-sans text-base font-semibold text-foreground">
+                  <h3 className="mt-2.5 font-sans text-base font-semibold text-foreground">
                     {step.title}
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
@@ -245,7 +263,7 @@ export default function Index() {
         {/* Final CTA */}
         <section className="py-12 sm:py-16">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <div className="flex flex-col items-start justify-between gap-6 rounded-lg bg-secondary px-7 py-10 sm:flex-row sm:items-center sm:px-12 sm:py-12">
+            <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-card px-7 py-10 shadow-card sm:flex-row sm:items-center sm:px-12 sm:py-12">
               <div className="max-w-lg">
                 <h2 className="font-display text-2xl text-foreground sm:text-3xl">
                   Ready to decide what you are eating?
@@ -254,12 +272,13 @@ export default function Index() {
                   Check the menu, add what looks good, and place your order in a couple of minutes.
                 </p>
               </div>
-              <Button asChild size="lg" className="h-11 shrink-0 rounded-md px-6 text-sm font-medium whitespace-nowrap">
-                <Link to="/menu">
-                  Explore our menu
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
+              <Link
+                to="/menu"
+                className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground shadow-sm transition-all duration-150 hover:bg-primary/90 active:scale-[0.97] whitespace-nowrap"
+              >
+                Explore our menu
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             </div>
           </div>
         </section>

@@ -1,13 +1,15 @@
+import { motion } from "framer-motion";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, CheckCircle2, Minus, Plus, XCircle } from "lucide-react";
+import { ArrowLeft, CheckCircle2, XCircle } from "lucide-react";
 import { toast } from "sonner";
 
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { FoodImage } from "@/components/food-image";
 import { MenuCard } from "@/components/menu-card";
-import { Button } from "@/components/ui/button";
+import { QuantityStepper } from "@/components/quantity-stepper";
+import { FoodDetailSkeleton } from "@/components/skeletons";
 import { useCart } from "@/lib/cart.jsx";
 import { formatNaira } from "@/lib/format";
 import { findFoodBySlug, useMenuData } from "@/lib/menu";
@@ -74,7 +76,7 @@ export default function FoodDetail() {
     <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
 
-      <main className="mx-auto max-w-6xl px-5 pb-12 pt-8 sm:px-8 sm:pt-12">
+      <main className="mx-auto max-w-6xl px-5 pb-14 pt-8 sm:px-8 sm:pt-12">
         <Link
           to="/menu"
           className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
@@ -84,67 +86,73 @@ export default function FoodDetail() {
         </Link>
 
         {isLoading ? (
-          <div className="mt-8 grid gap-10 lg:grid-cols-12">
-            <div className="aspect-[4/3] animate-pulse rounded-lg bg-muted lg:col-span-7" />
-            <div className="space-y-4 lg:col-span-5">
-              <div className="h-4 w-24 animate-pulse rounded bg-muted" />
-              <div className="h-9 w-3/4 animate-pulse rounded bg-muted" />
-              <div className="h-6 w-28 animate-pulse rounded bg-muted" />
-              <div className="h-20 w-full animate-pulse rounded bg-muted" />
-              <div className="h-11 w-full animate-pulse rounded bg-muted" />
-            </div>
-          </div>
+          <FoodDetailSkeleton />
         ) : isError ? (
-          <div className="mt-10 rounded-lg border border-border bg-card p-10 text-center">
+          <div className="mt-10 rounded-2xl bg-card p-12 text-center shadow-card">
             <h1 className="font-sans text-base font-semibold text-foreground">
               Could not load this dish
             </h1>
             <p className="mt-1.5 text-sm text-muted-foreground">
               Please try again or return to the menu.
             </p>
-            <div className="mt-5 flex justify-center gap-3">
-              <Button variant="outline" size="sm" className="rounded-md" onClick={() => refetch()}>
+            <div className="mt-6 flex justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => refetch()}
+                className="inline-flex h-10 items-center justify-center rounded-full bg-secondary px-5 text-sm font-medium text-secondary-foreground hover:bg-muted"
+              >
                 Try again
-              </Button>
-              <Button asChild size="sm" className="rounded-md">
-                <Link to="/menu">View menu</Link>
-              </Button>
+              </button>
+              <Link
+                to="/menu"
+                className="inline-flex h-10 items-center justify-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+              >
+                View menu
+              </Link>
             </div>
           </div>
         ) : !item ? (
-          <div className="mt-10 rounded-lg border border-border bg-card p-10 text-center">
+          <div className="mt-10 rounded-2xl bg-card p-12 text-center shadow-card">
             <h1 className="font-display text-2xl text-foreground">Dish not found</h1>
             <p className="mt-2 text-sm text-muted-foreground">
               This dish may have been removed or renamed.
             </p>
-            <Button asChild className="mt-6 rounded-md">
-              <Link to="/menu">Explore our menu</Link>
-            </Button>
+            <Link
+              to="/menu"
+              className="mt-6 inline-flex h-10 items-center justify-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground hover:bg-primary/90"
+            >
+              Explore our menu
+            </Link>
           </div>
         ) : (
-          <>
-            <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:items-start lg:gap-14">
               <div className="lg:col-span-7">
-                <div className="aspect-[4/3] overflow-hidden rounded-lg bg-muted">
+                <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted shadow-media">
                   <FoodImage
                     src={item.image_url}
                     alt={item.name}
                     loading="eager"
-                    className={available ? undefined : "opacity-65 grayscale-[25%]"}
+                    fetchPriority="high"
+                    className={available ? undefined : "opacity-60 grayscale-[25%]"}
                   />
                 </div>
               </div>
 
               <div className="lg:col-span-5">
                 {category && (
-                  <p className="text-sm text-muted-foreground">{category.name}</p>
+                  <p className="text-sm font-medium text-muted-foreground">{category.name}</p>
                 )}
 
                 <h1 className="mt-2 font-display text-3xl leading-tight text-foreground sm:text-4xl">
                   {item.name}
                 </h1>
 
-                <p className="mt-4 text-2xl font-semibold tabular-nums text-foreground">
+                <p className="mt-4 text-2xl font-semibold tabular-nums tracking-[-0.02em] text-foreground">
                   {formatNaira(item.price_ngn)}
                 </p>
 
@@ -163,58 +171,44 @@ export default function FoodDetail() {
                 </div>
 
                 {item.description && (
-                  <p className="mt-6 border-t border-border pt-6 text-base leading-relaxed text-muted-foreground">
+                  <p className="mt-6 border-t border-border/70 pt-6 text-base leading-relaxed text-muted-foreground">
                     {item.description}
                   </p>
                 )}
 
-                <div className="mt-8 space-y-4">
+                <div className="mt-8 space-y-5">
                   <div className="flex items-center justify-between">
                     <span className="text-sm font-medium text-foreground">Quantity</span>
-                    <div className="flex items-center gap-2">
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="icon"
-                        disabled={!available || quantity <= 1}
-                        onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                        className="h-10 w-10 rounded-md"
-                        aria-label="Decrease quantity"
-                      >
-                        <Minus className="h-4 w-4" />
-                      </Button>
-                      <span className="w-10 text-center text-base font-medium tabular-nums">
-                        {quantity}
-                      </span>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="icon"
-                        disabled={!available}
-                        onClick={() => setQuantity((q) => q + 1)}
-                        className="h-10 w-10 rounded-md"
-                        aria-label="Increase quantity"
-                      >
-                        <Plus className="h-4 w-4" />
-                      </Button>
-                    </div>
+                    <QuantityStepper
+                      quantity={quantity}
+                      onIncrement={() => setQuantity((q) => q + 1)}
+                      onDecrement={() => setQuantity((q) => Math.max(1, q - 1))}
+                      size="lg"
+                      tone="subtle"
+                      itemName={item.name}
+                      min={1}
+                      className={!available ? "pointer-events-none opacity-45" : undefined}
+                    />
                   </div>
 
-                  <Button
+                  <motion.button
                     type="button"
-                    size="lg"
+                    whileTap={available ? { scale: 0.98 } : undefined}
                     disabled={!available}
                     onClick={handleAdd}
-                    className="h-12 w-full rounded-md text-sm font-medium tabular-nums"
+                    className="inline-flex h-12 w-full cursor-pointer items-center justify-center rounded-full bg-primary px-6 text-sm font-medium tabular-nums text-primary-foreground shadow-sm transition-colors duration-150 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
                   >
                     {available
                       ? `Add to order · ${formatNaira(item.price_ngn * quantity)}`
                       : "Currently unavailable"}
-                  </Button>
+                  </motion.button>
 
                   {inCartQty > 0 && (
                     <p className="text-center text-sm text-muted-foreground">
-                      <span className="tabular-nums">{inCartQty}</span> already in your cart.{" "}
+                      <span className="tabular-nums font-medium text-foreground">
+                        {inCartQty}
+                      </span>{" "}
+                      already in your cart.{" "}
                       <Link to="/checkout" className="font-medium text-primary hover:underline">
                         Go to checkout
                       </Link>
@@ -225,7 +219,7 @@ export default function FoodDetail() {
             </div>
 
             {relatedItems.length > 0 && (
-              <section className="mt-16 border-t border-border pt-12">
+              <section className="mt-20 border-t border-border/70 pt-12">
                 <div className="flex items-baseline justify-between gap-4">
                   <h2 className="font-display text-2xl text-foreground sm:text-3xl">
                     More from the menu
@@ -237,14 +231,14 @@ export default function FoodDetail() {
                     View all
                   </Link>
                 </div>
-                <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-7">
                   {relatedItems.map((related) => (
                     <MenuCard key={related.id} item={related} />
                   ))}
                 </div>
               </section>
             )}
-          </>
+          </motion.div>
         )}
       </main>
 
