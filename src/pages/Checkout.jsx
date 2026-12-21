@@ -104,76 +104,82 @@ export default function Checkout() {
 
   setSubmitting(true);
 
+  const API_URL = import.meta.env.VITE_API_URL;
+  if (!API_URL) {
+    toast.error(
+      "API URL is not configured. Please contact support."
+    );
+    setSubmitting(false);
+    return;
+  }
+
   try {
     // --------------------------------------------------
     // 1. Ask the Supabase Edge Function to create
     //    the order AND initialize Paystack.
     // --------------------------------------------------
-
-    const { data: payment, error } =
-      await supabase.functions.invoke(
-        "paystack-initialize",
-        {
-          body: {
-            customer_name:
-              parsed.data.customer_name,
-
-            customer_email:
-              parsed.data.customer_email,
-
-            customer_phone:
-              parsed.data.customer_phone,
-
-            delivery_address:
-              parsed.data.delivery_address,
-
-            landmark:
-              parsed.data.landmark || "",
-
-            notes:
-              parsed.data.notes || "",
-
-            delivery_region_id:
-              region.id,
-
-            delivery_location_id:
-              isCustom
-                ? null
-                : location.id,
-
-            custom_location:
-              isCustom
-                ? parsed.data.custom_location
-                : null,
-
-            items: items.map((item) => ({
-              menu_item_id: item.id,
-              quantity: item.quantity,
-            })),
-          },
-        }
-      );
-
     // --------------------------------------------------
-    // 2. Check whether the Edge Function succeeded.
+    // 1. We now integrated it to Echo8v payment hub assking the
+    //    Backend to create the order AND initialize Paystack via the notification System.
     // --------------------------------------------------
 
-    if (error) {
-      console.error(
-        "Initialize payment error:",
-        error
-      );
+    // const { data: payment, error } =
+    const response = await fetch(`${API_URL}/api/v1/initialize`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        customer_name:
+          parsed.data.customer_name,
 
-      throw new Error(
-        error.message ||
-          "Could not initialize payment"
-      );
-    }
+        customer_email:
+          parsed.data.customer_email,
 
-    if (!payment?.success) {
+        customer_phone:
+          parsed.data.customer_phone,
+
+        delivery_address:
+          parsed.data.delivery_address,
+
+        landmark:
+          parsed.data.landmark || "",
+
+        notes:
+          parsed.data.notes || "",
+
+        delivery_region_id:
+          region.id,
+
+        delivery_location_id:
+          isCustom
+            ? null
+            : location.id,
+
+        custom_location:
+          isCustom
+            ? parsed.data.custom_location
+            : null,
+
+        items: items.map((item) => ({
+          menu_item_id: item.id,
+          quantity: item.quantity,
+        })),
+      }),
+    });
+
+    const payment = await response.json();
+    console.log("Payment initialization response:", payment);
+
+    // --------------------------------------------------
+    // 2. Check whether the API Request succeeded.
+    // --------------------------------------------------
+
+    if(!response.ok) {
       throw new Error(
+        payment?.message ||
         payment?.error ||
-          "Could not initialize Paystack payment"
+        "Could not initialize payment"
       );
     }
 
@@ -181,7 +187,7 @@ export default function Checkout() {
     // 3. Make sure Paystack gave us a checkout URL.
     // --------------------------------------------------
 
-    if (!payment.authorization_url) {
+    if(!payment.authorization_url) {
       throw new Error(
         "Paystack did not return a checkout URL"
       );
@@ -191,14 +197,10 @@ export default function Checkout() {
     // 4. Send the customer to Paystack.
     // --------------------------------------------------
 
-    window.location.href =
-      payment.authorization_url;
+    window.location.href = payment.authorization_url;
 
   } catch (err) {
-    console.error(
-      "Checkout error:",
-      err
-    );
+    console.error("Checkout error:", err);
 
     toast.error(
       err?.message ||
