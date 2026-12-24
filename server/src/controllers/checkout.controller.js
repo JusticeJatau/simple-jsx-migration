@@ -4,7 +4,7 @@ import { env } from "../config/env.js";
 export const initializeCheckout = async (req, res, next) => {
     const clientOrigin = req.get("Origin");
 
-    if(!clientOrigin || env.clientOrigins.includes(clientOrigin)) {
+    if(!clientOrigin || !env.clientOrigins.includes(clientOrigin)) {
         return res.status(403).json({
             success: false,
             message: "Invalid client origin.",

@@ -3,6 +3,7 @@ import cors from "cors";
 import helmet from "helmet";
 import { env } from "./config/env.js";
 import checkoutRoutes from "./routes/checkout.routes.js";
+import echo8vWebhookRoutes from "./routes/echo8vWebhook.routes.js";
 
 const app = express();
 
@@ -21,6 +22,7 @@ app.use(
   }),
 );
 
+app.use("/api/webhook", echo8vWebhookRoutes);
 // The Echo8V webhook route will be mounted with express.raw() BEFORE this
 // JSON parser in Phase 4 so signature verification receives the original bytes.
 app.use(express.json({ limit: "1mb" }));
