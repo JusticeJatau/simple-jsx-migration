@@ -7,9 +7,9 @@
     "node": ">=20.0.0"
   },
   "scripts": {
-    "dev": "node --watch echo8v/server.js",
-    "start": "node echo8v/server.js",
-    "check": "node --check echo8v/server.js && node --check echo8v/app.js && node --check echo8v/config/env.js"
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "check": "node --check src/server.js && node --check src/app.js && node --check src/echo8v/controllers/paymentController.js && node --check src/echo8v/controllers/notificationController.js && node --check src/echo8v/services/paymentHubService.js && node --check src/echo8v/services/echo8vNotificationService.js"
   },
   "dependencies": {
     "@echo8v/notifications": "^1.1.0",
