@@ -2,8 +2,6 @@ import { env } from "../config/env.js";
 import supabase from "../config/supabase.js";
 import { initializePayment } from "./paymentHub.service.js";
 
-const clientUrl = process.env.CLIENT_ORIGIN || env.clientUrl || "http://localhost:5173";
-
 export const createCheckout = async (checkoutData) => {
   const {
     customer_name,
@@ -16,6 +14,7 @@ export const createCheckout = async (checkoutData) => {
     delivery_location_id,
     custom_location,
     items,
+    clientOrigin,
   } = checkoutData;
 
   if (
@@ -122,12 +121,13 @@ export const createCheckout = async (checkoutData) => {
 
   // 5. Initialize payment through Echo8V.
   const payment = await initializePayment({
+    userId: order.id,
     amount: order.total_ngn * 100,
     currency: "NGN",
     paymentType: "one_time",
     customerEmail: customer_email,
     customerName: customer_name,
-    callbackUrl: `${clientUrl}/payment-success`,
+    callbackUrl: `${clientOrigin}/payment-success`,
     description: `Tradish order ${order.order_number}`,
     metadata: {
       orderId: order.id,
