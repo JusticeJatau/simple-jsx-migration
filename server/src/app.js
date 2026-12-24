@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import { env } from "./config/env.js";
-//import checkoutRoutes from "./routes/checkout.routes.js";
+import checkoutRoutes from "./routes/checkout.routes.js";
 
 const app = express();
 
@@ -33,7 +33,7 @@ app.get("/api/health", (_req, res) => {
     timestamp: new Date().toISOString(),
   });
 });
-//app.use("/api/v1/checkout", checkoutRoutes);
+app.use("/api/v1", checkoutRoutes);
 
 app.use((req, res) => {
   res.status(404).json({
