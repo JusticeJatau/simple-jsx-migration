@@ -1,8 +1,8 @@
 import { env } from "./env.js";
 import { createClient } from "@supabase/supabase-js";
 
-const supabaseUrl = env.SUPABASE_URL;
-const supabaseKey = env.SUPABASE_PUBLISHABLE_KEY;
+const supabaseUrl = env.supabaseUrl;
+const supabaseKey = env.supabaseKey;
 
 if (!supabaseUrl || !supabaseKey) {
   throw new Error("SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY must be set in the environment.");
