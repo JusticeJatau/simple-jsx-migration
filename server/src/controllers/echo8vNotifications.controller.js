@@ -1,6 +1,8 @@
 import supabase from "../config/supabase.js";
+import updatePaymentStatus from "./payment.controller.js";
 
 export const validateEcho8VPayment = async (notification) => {
+  console.log("[DEBUG] Entered function check passed");  
   const { reference, amount, currency } = notification.transaction;
   const { userId } = notification.customer;
 
@@ -10,6 +12,13 @@ export const validateEcho8VPayment = async (notification) => {
     .select("id, total_ngn, payment_status, payment_reference")
     .eq("payment_reference", reference)
     .single();
+
+    console.log("[DEBUG] Order check passed");  
+    console.error("[DEBUG] Order check passed", {
+      error,
+      order,
+      reference,
+    });
 
   if (error) {
     // A missing order is a mismatch.
@@ -25,6 +34,8 @@ export const validateEcho8VPayment = async (notification) => {
     throw error;
   }
 
+  console.log("[DEBUG] Error check passed");  
+
   // Confirm that this notification belongs to the expected order.
   if (String(order.id) !== String(userId)) {
     return {
@@ -33,6 +44,8 @@ export const validateEcho8VPayment = async (notification) => {
       code: "CUSTOMER_MISMATCH",
     };
   }
+
+  console.log("[DEBUG] ID check passed");  
 
   // Confirm the actual expected payment amount.
   const expectedAmount = Number(order.total_ngn) * 100;
@@ -44,6 +57,7 @@ export const validateEcho8VPayment = async (notification) => {
       code: "AMOUNT_MISMATCH",
     };
   }
+  console.log("[DEBUG] amount check passed");  
 
   if (currency !== "NGN") {
     return {
@@ -53,6 +67,8 @@ export const validateEcho8VPayment = async (notification) => {
     };
   }
 
+  console.log("[DEBUG] currency check passed");  
+
   if (order.payment_status !== "pending" &&
       order.payment_status !== "paid") {
     return {
@@ -61,6 +77,12 @@ export const validateEcho8VPayment = async (notification) => {
       code: "INVALID_ORDER_STATUS",
     };
   }
+
+  console.log("[DEBUG] validation passed", {
+    valid: true,
+    orderId: order.id,
+    reference: order?.payment_reference
+  });
 
   return {
     valid: true,
@@ -73,7 +95,11 @@ export const handlePaymentSuccessful = async (
   notification,
   context
 ) => {
+  console.log(
+    `[Tradish] Handling successful payment notification for order ${context.localTransaction.id}`
+  );
   const order = context.localTransaction;
+  const { metadata, transaction } = notification;
 
   // A previously completed order should not be processed again.
   if (order.payment_status === "paid") {
@@ -124,6 +150,9 @@ export const handlePaymentSuccessful = async (
   console.log(
     `[Tradish] Payment confirmed for order ${order.id}`
   );
+
+  // Update the order's payment status in the database.
+  await updatePaymentStatus(metadata, transaction);
 
   return {
     success: true,

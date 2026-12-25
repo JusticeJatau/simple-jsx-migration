@@ -136,12 +136,22 @@ export const createCheckout = async (checkoutData) => {
   });
 
   // 6. Save the Echo8V payment reference in Supabase.
+  console.log("[DEBUG] Saving payment reference", {
+    orderId: order.id,
+    paymentReference: payment.reference,
+  });
   const { error: paymentUpdateError } = await supabase
     .from("orders")
     .update({
       payment_reference: payment.reference,
     })
     .eq("id", order.id);
+
+    console.log("[DEBUG] Payment reference update result", {
+      orderId: order.id,
+      paymentReference: payment.reference,
+      error: paymentUpdateError,
+    });
 
   if (paymentUpdateError) throw paymentUpdateError;
 

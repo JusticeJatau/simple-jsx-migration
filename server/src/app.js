@@ -21,6 +21,14 @@ app.use(
     credentials: true,
   }),
 );
+app.use(
+  express.json({
+    verify: (req, res, buf) => {
+      // Store the raw body for signature verification in the Echo8V webhook route.
+      req.rawBody = Buffer.from(buf);
+    }
+  })
+);
 
 app.use("/api/webhook", echo8vWebhookRoutes);
 // The Echo8V webhook route will be mounted with express.raw() BEFORE this

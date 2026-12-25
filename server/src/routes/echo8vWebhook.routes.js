@@ -20,6 +20,10 @@ router.post("/echo8v",
         type: "application/json",
         limit: "1mb",
     }),
+    // (req,res)=>{
+    //     console.log(req.body);
+    //     res.status(200).send("Webhook received");
+    // },
     echo8vWebhook
 );
 

@@ -20,7 +20,7 @@ export const env = Object.freeze({
   port,
   clientOrigins,
   supabaseUrl: process.env.SUPABASE_URL,
-  supabaseKey: process.env.SUPABASE_PUBLISHABLE_KEY,
+  supabaseKey: process.env.SUPABASE_SERVICE_ROLE_KEY,
   echo8vApiKey: process.env.ECHO8V_API_KEY,
   echo8vAppId: process.env.ECHO8V_APP_ID,
   echo8vPaymentHubUrl: process.env.ECHO8V_PAYMENT_HUB_URL,
