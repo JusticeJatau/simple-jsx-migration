@@ -82,7 +82,7 @@ export function SiteHeader({ onOpenCart }) {
               alt=""
               className="h-8 w-8 shrink-0 rounded-full object-cover shadow-sm"
             />
-            <span className="font-display text-xl tracking-[-0.015em] text-foreground">
+            <span className="font-display text-xl font-bold tracking-[-0.025em] text-foreground">
               Tradish
             </span>
           </Link>

@@ -212,162 +212,295 @@ export default function Checkout() {
 };
 
   const deliveryLabel = isCustom
-    ? `Custom delivery — ${formatNaira(deliveryFee)}`
+    ? `Custom delivery - ${formatNaira(deliveryFee)}`
     : location
-      ? `Delivery to ${location.name} — ${formatNaira(deliveryFee)}`
+      ? `Delivery to ${location.name} - ${formatNaira(deliveryFee)}`
       : null;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-background text-foreground">
       <SiteHeader />
-      <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6">
-        <Link to="/menu" className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+      <main className="mx-auto max-w-6xl px-5 pb-16 pt-8 sm:px-8 sm:pt-12">
+        <Link
+          to="/menu"
+          className="mb-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+        >
           <ArrowLeft className="h-4 w-4" /> Back to menu
         </Link>
-        <h1 className="font-display text-3xl text-foreground sm:text-4xl">Checkout</h1>
-        <p className="mt-1 text-muted-foreground">Where should we bring your order?</p>
+
+        <header className="max-w-xl">
+          <h1 className="font-display text-3xl font-extrabold tracking-[-0.025em] text-foreground sm:text-4xl">
+            Checkout
+          </h1>
+          <p className="mt-1.5 text-base text-muted-foreground">
+            Enter your delivery details to complete your order.
+          </p>
+        </header>
 
         {items.length === 0 ? (
-          <div className="mt-10 rounded-lg border border-border bg-card p-10 text-center">
-            <p className="text-muted-foreground">Your cart is empty.</p>
-            <Button asChild className="mt-4 rounded-md"><Link to="/menu">Browse menu</Link></Button>
+          <div className="mt-10 rounded-2xl bg-card p-12 text-center shadow-card">
+            <p className="text-base font-medium text-foreground">Your cart is empty</p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Add dishes from the menu before checking out.
+            </p>
+            <Link
+              to="/menu"
+              className="mt-6 inline-flex h-11 items-center justify-center rounded-full bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-sm transition-all hover:bg-primary/90 active:scale-[0.97]"
+            >
+              Browse menu
+            </Link>
           </div>
         ) : (
-          <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_360px]">
-            <form onSubmit={onSubmit} className="space-y-6 rounded-lg border border-border bg-card p-6">
-              <div className="space-y-5">
-                <div className="space-y-1.5">
-                  <Label htmlFor="name">Full name</Label>
-                  <Input id="name" className="h-12" value={form.customer_name} onChange={(e) => setForm({ ...form, customer_name: e.target.value })} placeholder="Adaeze Okonkwo" required />
+          <div className="mt-8 grid gap-8 lg:grid-cols-12 lg:items-start">
+            <form
+              onSubmit={onSubmit}
+              className="space-y-8 rounded-2xl bg-card p-6 shadow-card sm:p-8 lg:col-span-7"
+            >
+              <section className="space-y-5">
+                <h2 className="font-display text-lg font-bold text-foreground">
+                  Contact details
+                </h2>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="space-y-1.5 sm:col-span-2">
+                    <Label htmlFor="name">Full name</Label>
+                    <Input
+                      id="name"
+                      className="h-11 rounded-lg bg-background"
+                      value={form.customer_name}
+                      onChange={(e) => setForm({ ...form, customer_name: e.target.value })}
+                      placeholder="Adaeze Okonkwo"
+                      required
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="phone">Phone number</Label>
+                    <Input
+                      id="phone"
+                      className="h-11 rounded-lg bg-background"
+                      type="tel"
+                      value={form.customer_phone}
+                      onChange={(e) => setForm({ ...form, customer_phone: e.target.value })}
+                      placeholder="+234 800 000 0000"
+                      required
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="email">Email address</Label>
+                    <Input
+                      id="email"
+                      className="h-11 rounded-lg bg-background"
+                      type="email"
+                      value={form.customer_email}
+                      onChange={(e) =>
+                        setForm({
+                          ...form,
+                          customer_email: e.target.value,
+                        })
+                      }
+                      placeholder="you@example.com"
+                      required
+                    />
+                  </div>
                 </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="phone">Phone number</Label>
-                  <Input id="phone" className="h-12" type="tel" value={form.customer_phone} onChange={(e) => setForm({ ...form, customer_phone: e.target.value })} placeholder="+234 800 000 0000" required />
-                </div>
-                <div className="space-y-1.5">
-                  <Label htmlFor="email">Email address</Label>
-                  <Input
-                    id="email"
-                    className="h-12"
-                    type="email"
-                    value={form.customer_email}
-                    onChange={(e) =>
-                      setForm({
-                        ...form,
-                        customer_email: e.target.value,
-                      })
-                    }
-                    placeholder="you@example.com"
-                    required
-                  />
-                </div>
-              </div>
+              </section>
 
-              <div className="space-y-5 border-t border-border pt-6">
-                <p className="text-xs uppercase tracking-wider text-muted-foreground">Delivery information</p>
+              <section className="space-y-5 border-t border-border/70 pt-7">
+                <h2 className="font-display text-lg font-bold text-foreground">
+                  Delivery information
+                </h2>
 
-                <div className="space-y-1.5">
-                  <Label>Delivery region</Label>
-                  <Select
-                    value={regionId}
-                    onValueChange={(v) => { setRegionId(v); setLocationValue(""); }}
-                    disabled={regionsLoading || regions.length === 0}
-                  >
-                    <SelectTrigger className="h-12"><SelectValue placeholder={regionsLoading ? "Loading regions…" : "Select region"} /></SelectTrigger>
-                    <SelectContent>
-                      {regions.map((r) => (
-                        <SelectItem key={r.id} value={r.id}>{r.name}{r.state ? ` · ${r.state}` : ""}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="space-y-1.5">
+                    <Label>Delivery region</Label>
+                    <Select
+                      value={regionId}
+                      onValueChange={(v) => { setRegionId(v); setLocationValue(""); }}
+                      disabled={regionsLoading || regions.length === 0}
+                    >
+                      <SelectTrigger className="h-11 rounded-lg bg-background">
+                        <SelectValue placeholder={regionsLoading ? "Loading regions..." : "Select region"} />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {regions.map((r) => (
+                          <SelectItem key={r.id} value={r.id}>
+                            {r.name}{r.state ? ` · ${r.state}` : ""}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <Label>Select your area</Label>
+                    <Select
+                      value={locationValue}
+                      onValueChange={setLocationValue}
+                      disabled={!regionId || locationsLoading}
+                    >
+                      <SelectTrigger className="h-11 rounded-lg bg-background">
+                        <SelectValue placeholder={locationsLoading ? "Loading areas..." : "Select your area"} />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {locations.map((l) => (
+                          <SelectItem key={l.id} value={l.id}>
+                            {l.name} · {formatNaira(l.delivery_fee_ngn)}
+                          </SelectItem>
+                        ))}
+                        <SelectItem value={CUSTOM_LOCATION_VALUE}>Other / Custom location</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
                 </div>
 
-                <div className="space-y-1.5">
-                  <Label>Select your area</Label>
-                  <Select value={locationValue} onValueChange={setLocationValue} disabled={!regionId || locationsLoading}>
-                    <SelectTrigger className="h-12"><SelectValue placeholder={locationsLoading ? "Loading areas…" : "Select your area"} /></SelectTrigger>
-                    <SelectContent>
-                      {locations.map((l) => (
-                        <SelectItem key={l.id} value={l.id}>{l.name} · {formatNaira(l.delivery_fee_ngn)}</SelectItem>
-                      ))}
-                      <SelectItem value={CUSTOM_LOCATION_VALUE}>Other / Custom location</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  {!isCustom && (
-                    <p className="pt-1 text-xs text-muted-foreground">
-                      Can&apos;t find your location?{" "}
-                      <button type="button" onClick={() => setLocationValue(CUSTOM_LOCATION_VALUE)} className="font-medium text-primary underline underline-offset-4">
-                        Use a custom location
-                      </button>
-                    </p>
-                  )}
-                </div>
+                {!isCustom && (
+                  <p className="text-xs text-muted-foreground">
+                    Can&apos;t find your location?{" "}
+                    <button
+                      type="button"
+                      onClick={() => setLocationValue(CUSTOM_LOCATION_VALUE)}
+                      className="font-medium text-primary underline underline-offset-4"
+                    >
+                      Use a custom location
+                    </button>
+                  </p>
+                )}
 
                 {isCustom && (
                   <div className="space-y-1.5">
                     <Label htmlFor="custom">Custom area / location</Label>
-                    <Input id="custom" className="h-12" value={form.custom_location} onChange={(e) => setForm({ ...form, custom_location: e.target.value })} placeholder="Enter your area or neighborhood" />
+                    <Input
+                      id="custom"
+                      className="h-11 rounded-lg bg-background"
+                      value={form.custom_location}
+                      onChange={(e) => setForm({ ...form, custom_location: e.target.value })}
+                      placeholder="Enter your area or neighborhood"
+                    />
                   </div>
                 )}
 
                 {deliveryLabel && (
-                  <div className="flex items-center gap-2 rounded-md border border-border bg-secondary px-4 py-3 text-sm font-medium text-foreground tabular-nums">
-                    <MapPin className="h-4 w-4 shrink-0 text-primary" /> {deliveryLabel}
+                  <div className="flex items-center gap-2.5 rounded-xl bg-secondary px-4 py-3 text-sm font-medium text-foreground tabular-nums">
+                    <MapPin className="h-4 w-4 shrink-0 text-primary" />
+                    <span>{deliveryLabel}</span>
                   </div>
                 )}
 
                 <div className="space-y-1.5">
                   <Label htmlFor="address">Delivery address</Label>
-                  <Textarea id="address" value={form.delivery_address} onChange={(e) => setForm({ ...form, delivery_address: e.target.value })} placeholder="Enter your house/building address, street, landmark, bus stop, or any useful directions for the rider." rows={4} required />
+                  <Textarea
+                    id="address"
+                    className="rounded-lg bg-background"
+                    value={form.delivery_address}
+                    onChange={(e) => setForm({ ...form, delivery_address: e.target.value })}
+                    placeholder="Enter your house/building address, street, landmark, bus stop, or any useful directions for the rider."
+                    rows={3}
+                    required
+                  />
                 </div>
 
                 <div className="space-y-1.5">
                   <Label htmlFor="landmark">Landmark / bus stop (optional)</Label>
-                  <Input id="landmark" className="h-12" value={form.landmark} onChange={(e) => setForm({ ...form, landmark: e.target.value })} placeholder="e.g. Opposite YSU main gate" />
+                  <Input
+                    id="landmark"
+                    className="h-11 rounded-lg bg-background"
+                    value={form.landmark}
+                    onChange={(e) => setForm({ ...form, landmark: e.target.value })}
+                    placeholder="e.g. Opposite YSU main gate"
+                  />
                 </div>
 
                 <div className="space-y-1.5">
                   <Label htmlFor="notes">Order notes (optional)</Label>
-                  <Textarea id="notes" value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} placeholder="Extra pepper, no plantain, gate code…" rows={2} />
+                  <Textarea
+                    id="notes"
+                    className="rounded-lg bg-background"
+                    value={form.notes}
+                    onChange={(e) => setForm({ ...form, notes: e.target.value })}
+                    placeholder="Extra pepper, no plantain, gate code..."
+                    rows={2}
+                  />
                 </div>
-              </div>
+              </section>
 
-              <div className="rounded-md border border-border bg-secondary/60 p-4">
-                <div className="flex items-center gap-2 text-sm font-medium text-foreground">
-                  <CreditCard className="h-4 w-4 text-primary" /> Payment via Paystack
+              <section className="space-y-4 border-t border-border/70 pt-7">
+                <div className="flex items-start gap-3 rounded-xl bg-secondary/70 p-4">
+                  <CreditCard className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                  <div>
+                    <p className="text-sm font-semibold text-foreground">Payment via Paystack</p>
+                    <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+                      You&apos;ll be securely redirected to Paystack to complete your payment.
+                    </p>
+                  </div>
                 </div>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  You’ll be securely redirected to Paystack to complete your payment.
-                </p>
-              </div>
 
-              <Button type="submit" disabled={submitting} className="h-12 w-full rounded-md bg-primary text-primary-foreground hover:bg-primary/90 tabular-nums" size="lg">
-                {submitting ? <><Loader2 className="mr-2 h-4 w-4 animate-spin" /> Placing order…</> : `Pay ${formatNaira(total)}`}
-              </Button>
+                <Button
+                  type="submit"
+                  disabled={submitting}
+                  className="h-12 w-full rounded-full bg-primary text-sm font-semibold text-primary-foreground shadow-sm hover:bg-primary/90 active:scale-[0.99] tabular-nums"
+                  size="lg"
+                >
+                  {submitting ? (
+                    <>
+                      <Loader2 className="mr-2 h-4 w-4 animate-spin" /> Placing order...
+                    </>
+                  ) : (
+                    `Pay ${formatNaira(total)}`
+                  )}
+                </Button>
+              </section>
             </form>
 
-            <aside className="h-fit rounded-lg border border-border bg-card p-6">
-              <h2 className="font-display text-lg">Order summary</h2>
-              <ul className="mt-4 space-y-3 text-sm">
+            <aside className="rounded-2xl bg-card p-6 shadow-card sm:p-7 lg:sticky lg:top-24 lg:col-span-5">
+              <h2 className="font-display text-lg font-bold text-foreground">Order summary</h2>
+              <ul className="mt-5 divide-y divide-border/70">
                 {items.map((i) => (
-                  <li key={i.id} className="flex justify-between gap-3">
-                    <span className="min-w-0 truncate">{i.quantity} × {i.name}</span>
-                    <span className="shrink-0 font-medium tabular-nums">{formatNaira(i.price * i.quantity)}</span>
+                  <li key={i.id} className="flex items-center gap-3.5 py-3.5 first:pt-0">
+                    {i.image_url ? (
+                      <img
+                        src={i.image_url}
+                        alt={i.name}
+                        className="h-14 w-14 shrink-0 rounded-lg bg-muted object-cover"
+                      />
+                    ) : (
+                      <div className="h-14 w-14 shrink-0 rounded-lg bg-muted" />
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-medium text-foreground">{i.name}</p>
+                      <p className="mt-0.5 text-xs tabular-nums text-muted-foreground">
+                        {i.quantity} × {formatNaira(i.price)}
+                      </p>
+                    </div>
+                    <span className="shrink-0 text-sm font-semibold tabular-nums text-foreground">
+                      {formatNaira(i.price * i.quantity)}
+                    </span>
                   </li>
                 ))}
               </ul>
-              <div className="mt-5 space-y-2 border-t border-border pt-4 text-sm">
-                <div className="flex justify-between text-muted-foreground"><span>Subtotal</span><span className="tabular-nums">{formatNaira(subtotal)}</span></div>
+
+              <div className="mt-5 space-y-2.5 border-t border-border/70 pt-5 text-sm">
                 <div className="flex justify-between text-muted-foreground">
-                  <span>Delivery{isCustom ? " · custom" : location ? ` · ${location.name}` : ""}</span>
-                  <span className="tabular-nums">{hasLocation ? formatNaira(deliveryFee) : "Select area"}</span>
+                  <span>Subtotal</span>
+                  <span className="tabular-nums text-foreground">{formatNaira(subtotal)}</span>
                 </div>
-                <div className="flex justify-between border-t border-border pt-3 text-base font-semibold text-foreground"><span>Total</span><span className="tabular-nums">{formatNaira(total)}</span></div>
+                <div className="flex justify-between text-muted-foreground">
+                  <span>
+                    Delivery{isCustom ? " · custom" : location ? ` · ${location.name}` : ""}
+                  </span>
+                  <span className="tabular-nums text-foreground">
+                    {hasLocation ? formatNaira(deliveryFee) : "Select area"}
+                  </span>
+                </div>
+                <div className="flex items-baseline justify-between border-t border-border/70 pt-4">
+                  <span className="font-display text-base font-bold text-foreground">Total</span>
+                  <span className="font-display text-2xl font-extrabold tabular-nums text-foreground">
+                    {formatNaira(total)}
+                  </span>
+                </div>
               </div>
             </aside>
           </div>
         )}
-      </div>
+      </main>
     </div>
   );
 }

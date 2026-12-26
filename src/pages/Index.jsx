@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CheckCircle2, ShoppingBag, Truck, UtensilsCrossed } from "lucide-react";
 
 import heroImg from "@/assets/hero-feast.jpg";
 import chefImg from "@/assets/chef.jpg";
@@ -16,21 +16,25 @@ import { useMenuData } from "@/lib/menu";
 const steps = [
   {
     number: "01",
+    icon: UtensilsCrossed,
     title: "Explore the menu",
     description: "Browse what we are cooking and check what is currently available.",
   },
   {
     number: "02",
+    icon: ShoppingBag,
     title: "Choose your food",
     description: "Add dishes and drinks to your order and adjust quantities anytime.",
   },
   {
     number: "03",
+    icon: CheckCircle2,
     title: "Place your order",
     description: "Enter your delivery details, see the delivery fee, and complete checkout.",
   },
   {
     number: "04",
+    icon: Truck,
     title: "Receive your order",
     description: "We prepare your meal fresh and send it out to your address.",
   },
@@ -41,7 +45,7 @@ export default function Index() {
   const { data, isLoading, isError, refetch } = useMenuData();
 
   useEffect(() => {
-    document.title = "Tradish — Fresh Nigerian food, ordered simply";
+    document.title = "Tradish - Fresh Nigerian food, ordered simply";
   }, []);
 
   useEffect(() => {
@@ -73,34 +77,34 @@ export default function Index() {
 
       <main>
         {/* Hero */}
-        <section className="mx-auto max-w-6xl px-5 pb-16 pt-10 sm:px-8 sm:pb-24 sm:pt-14">
-          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+        <section className="mx-auto max-w-6xl px-5 pb-14 pt-10 sm:px-8 sm:pb-22 sm:pt-14">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6"
+              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-5"
             >
-              <p className="text-sm font-medium text-primary">Tradish Restaurant</p>
-              <h1 className="mt-3 font-display text-4xl leading-[1.06] text-foreground sm:text-5xl lg:text-[3.65rem]">
+              <p className="text-sm font-semibold text-primary">Tradish Restaurant</p>
+              <h1 className="mt-3 font-display text-4xl font-extrabold leading-[1.06] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-[3.5rem]">
                 Good food. No long stories.
               </h1>
               <p className="mt-5 max-w-md text-base leading-relaxed text-muted-foreground sm:text-[17px]">
-                Hungry? Find something you love, place your order, and let Tradish handle the rest.
+                Nigerian dishes cooked fresh from our kitchen in Damaturu. Browse the menu, pick your meal, and order directly from Tradish.
               </p>
-              <div className="mt-8 flex flex-wrap items-center gap-5">
+              <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
                   to="/menu"
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground shadow-sm transition-all duration-150 hover:bg-primary/90 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-7 text-sm font-semibold text-primary-foreground shadow-sm transition-all duration-150 hover:bg-primary/90 active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
-                  Explore our menu
+                  Explore menu
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <a
                   href="#how-it-works"
-                  className="text-sm font-medium text-foreground underline decoration-border underline-offset-4 transition-colors hover:text-primary hover:decoration-primary"
+                  className="inline-flex h-12 items-center justify-center rounded-full bg-secondary px-6 text-sm font-medium text-foreground transition-colors duration-150 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  How ordering works
+                  How it works
                 </a>
               </div>
             </motion.div>
@@ -108,10 +112,10 @@ export default function Index() {
             <motion.div
               initial={{ opacity: 0, scale: 0.985 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6"
+              transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-7"
             >
-              <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-muted shadow-media">
+              <div className="aspect-[16/11] overflow-hidden rounded-2xl bg-muted shadow-media">
                 <FoodImage
                   src={heroImg}
                   alt="Nigerian jollof rice, grilled suya skewers, fried plantain, and puff-puff prepared at Tradish"
@@ -123,21 +127,22 @@ export default function Index() {
           </div>
         </section>
 
-        {/* Popular picks */}
+        {/* Popular dishes */}
         <section className="py-16 sm:py-22">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h2 className="font-display text-3xl text-foreground sm:text-4xl">
-                  Popular picks
+                <p className="text-sm font-semibold text-primary">On the menu</p>
+                <h2 className="mt-1.5 font-display text-3xl font-bold tracking-[-0.025em] text-foreground sm:text-4xl">
+                  Popular dishes
                 </h2>
                 <p className="mt-2 max-w-md text-sm text-muted-foreground sm:text-base">
-                  A few dishes straight from our current menu.
+                  A selection straight from our current menu.
                 </p>
               </div>
               <Link
                 to="/menu"
-                className="group inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-medium text-primary transition-colors hover:text-primary/80"
+                className="group inline-flex items-center gap-1.5 whitespace-nowrap text-sm font-semibold text-primary transition-colors hover:text-primary/80"
               >
                 See the full menu
                 <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
@@ -202,27 +207,25 @@ export default function Index() {
               </div>
 
               <div className="lg:col-span-7">
-                <p className="text-sm font-medium text-primary">About Tradish</p>
-                <h2 className="mt-3 font-display text-3xl leading-tight text-foreground sm:text-4xl">
+                <p className="text-sm font-semibold text-primary">About Tradish</p>
+                <h2 className="mt-2 font-display text-3xl font-bold leading-tight tracking-[-0.025em] text-foreground sm:text-4xl">
                   One kitchen, cooked fresh when you order.
                 </h2>
-                <div className="mt-5 max-w-xl space-y-4 text-base leading-relaxed text-muted-foreground">
+                <div className="mt-6 max-w-xl space-y-4 text-base leading-relaxed text-muted-foreground">
                   <p>
-                    Tradish is a single Nigerian restaurant focused on keeping things simple:
-                    familiar dishes, clear prices, and straightforward online ordering.
+                    Tradish is a single Nigerian restaurant focused on keeping things straightforward: familiar dishes, clear prices in Naira, and simple online ordering.
                   </p>
                   <p>
-                    Whether you are picking up lunch for yourself or ordering dinner for the
-                    people around you, everything comes straight from our kitchen in Damaturu
-                    without middlemen or clutter.
+                    Whether you are picking up lunch for yourself or ordering dinner for the people around you, everything comes straight from our kitchen in Damaturu without middlemen or clutter.
                   </p>
                 </div>
                 <div className="mt-8">
                   <Link
                     to="/menu"
-                    className="inline-flex h-11 items-center justify-center rounded-full bg-secondary px-6 text-sm font-medium text-secondary-foreground transition-all duration-150 hover:bg-muted active:scale-[0.97]"
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-secondary px-6 text-sm font-semibold text-foreground transition-all duration-150 hover:bg-muted active:scale-[0.97]"
                   >
                     Browse dishes
+                    <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
               </div>
@@ -231,10 +234,11 @@ export default function Index() {
         </section>
 
         {/* How ordering works */}
-        <section id="how-it-works" className="py-16 sm:py-20">
+        <section id="how-it-works" className="border-t border-border/70 py-16 sm:py-22">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
             <div className="max-w-xl">
-              <h2 className="font-display text-3xl text-foreground sm:text-4xl">
+              <p className="text-sm font-semibold text-primary">Simple process</p>
+              <h2 className="mt-1.5 font-display text-3xl font-bold tracking-[-0.025em] text-foreground sm:text-4xl">
                 How ordering works
               </h2>
               <p className="mt-2 text-sm text-muted-foreground sm:text-base">
@@ -242,17 +246,25 @@ export default function Index() {
               </p>
             </div>
 
-            <ol className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {steps.map((step) => (
-                <li key={step.number} className="border-t border-border/80 pt-5">
-                  <span className="text-xs font-semibold tabular-nums text-primary">
-                    {step.number}
-                  </span>
-                  <h3 className="mt-2.5 font-sans text-base font-semibold text-foreground">
-                    {step.title}
+            <ol className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {steps.map(({ number, icon: Icon, title, description }) => (
+                <li
+                  key={number}
+                  className="flex flex-col rounded-2xl bg-card p-6 shadow-card"
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="grid h-10 w-10 place-items-center rounded-xl bg-secondary text-primary">
+                      <Icon className="h-5 w-5" strokeWidth={1.75} />
+                    </span>
+                    <span className="font-display text-sm font-bold tabular-nums text-muted-foreground">
+                      {number}
+                    </span>
+                  </div>
+                  <h3 className="mt-5 font-display text-lg font-bold tracking-[-0.015em] text-foreground">
+                    {title}
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-                    {step.description}
+                    {description}
                   </p>
                 </li>
               ))}
@@ -263,20 +275,20 @@ export default function Index() {
         {/* Final CTA */}
         <section className="py-12 sm:py-16">
           <div className="mx-auto max-w-6xl px-5 sm:px-8">
-            <div className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-card px-7 py-10 shadow-card sm:flex-row sm:items-center sm:px-12 sm:py-12">
+            <div className="flex flex-col items-start justify-between gap-8 rounded-2xl bg-charcoal px-7 py-12 text-charcoal-foreground shadow-media sm:flex-row sm:items-center sm:px-12 sm:py-14">
               <div className="max-w-lg">
-                <h2 className="font-display text-2xl text-foreground sm:text-3xl">
+                <h2 className="font-display text-2xl font-bold leading-tight tracking-[-0.025em] sm:text-3xl">
                   Ready to decide what you are eating?
                 </h2>
-                <p className="mt-2 text-sm text-muted-foreground sm:text-base">
+                <p className="mt-3 text-sm leading-relaxed text-charcoal-muted sm:text-base">
                   Check the menu, add what looks good, and place your order in a couple of minutes.
                 </p>
               </div>
               <Link
                 to="/menu"
-                className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground shadow-sm transition-all duration-150 hover:bg-primary/90 active:scale-[0.97] whitespace-nowrap"
+                className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-full bg-primary px-7 text-sm font-semibold text-primary-foreground shadow-sm transition-all duration-150 hover:bg-primary/90 active:scale-[0.97] whitespace-nowrap"
               >
-                Explore our menu
+                Explore menu
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>

@@ -15,7 +15,7 @@ export default function Menu() {
   const [query, setQuery] = useState("");
 
   useEffect(() => {
-    document.title = "Menu — Tradish";
+    document.title = "Menu - Tradish";
   }, []);
 
   const categories = data?.categories ?? [];
@@ -67,7 +67,10 @@ export default function Menu() {
 
       <main className="mx-auto max-w-6xl px-5 pb-14 pt-10 sm:px-8 sm:pt-14">
         <header className="max-w-2xl">
-          <h1 className="font-display text-4xl text-foreground sm:text-5xl">Our menu</h1>
+          <p className="text-sm font-semibold text-primary">Tradish Kitchen</p>
+          <h1 className="mt-1.5 font-display text-4xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl">
+            Our menu
+          </h1>
           <p className="mt-2.5 text-base text-muted-foreground">
             Everything we are preparing at Tradish. Filter by category or search for a dish.
           </p>

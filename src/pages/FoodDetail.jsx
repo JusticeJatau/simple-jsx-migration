@@ -50,9 +50,9 @@ export default function FoodDetail() {
 
   useEffect(() => {
     if (item) {
-      document.title = `${item.name} — Tradish`;
+      document.title = `${item.name} - Tradish`;
     } else {
-      document.title = "Dish — Tradish";
+      document.title = "Dish - Tradish";
     }
   }, [item]);
 
@@ -148,7 +148,7 @@ export default function FoodDetail() {
                   <p className="text-sm font-medium text-muted-foreground">{category.name}</p>
                 )}
 
-                <h1 className="mt-2 font-display text-3xl leading-tight text-foreground sm:text-4xl">
+                <h1 className="mt-2 font-display text-3xl font-extrabold leading-tight tracking-[-0.025em] text-foreground sm:text-4xl">
                   {item.name}
                 </h1>
 
