@@ -3,8 +3,8 @@ import { useEffect, useMemo } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ArrowRight, CheckCircle2, ShoppingBag, Truck, UtensilsCrossed } from "lucide-react";
 
-import heroImg from "@/assets/hero-feast.jpg";
-import chefImg from "@/assets/chef.jpg";
+import heroImg from "@/assets/hero.jpg";
+import chefImg from "@/assets/chef.png";
 
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";

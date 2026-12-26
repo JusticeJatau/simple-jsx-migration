@@ -60,11 +60,12 @@ export function SiteFooter() {
                     Checkout
                   </Link>
                 </li>
-                <li>
+                {/* Admin Login */}
+                {/* <li>
                   <Link to="/auth" className="transition-colors hover:text-charcoal-foreground">
                     Staff sign in
                   </Link>
-                </li>
+                </li> */}
               </ul>
             </div>
           </div>

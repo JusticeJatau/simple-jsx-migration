@@ -11,7 +11,8 @@ const navItems = [
   { to: "/", label: "Home" },
   { to: "/menu", label: "Menu" },
   { to: "/#about", label: "About" },
-  { to: "/auth", label: "Sign in" },
+  // Admin login is commented out for now, as it is not needed for the public site. It can be uncommented when needed.
+  // { to: "/auth", label: "Sign in" },
 ];
 
 export function SiteHeader({ onOpenCart }) {
